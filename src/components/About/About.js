@@ -4,7 +4,7 @@ import { about } from '../../portfolio'
 import './About.css'
 
 const About = () => {
-  const { name, role, description, resume, appleNeural, social } = about
+  const { name, role, description, resume, appleNeural, netflixNet, social } = about
 
   return (
     <div className='about center'>
@@ -36,6 +36,14 @@ const About = () => {
           <a href={appleNeural} target='_blank' rel='noopener noreferrer'>
             <span type='button' className='btn btn--outline'>
               Apple Neural
+            </span>
+          </a>
+        )}
+
+        {netflixNet && (
+          <a href={netflixNet} target='_blank' rel='noopener noreferrer'>
+            <span type='button' className='btn btn--outline'>
+              Netflix NET
             </span>
           </a>
         )}

@@ -20,6 +20,7 @@ const about = {
   ],
   resume: '/resume.pdf',
   appleNeural: '/apple_neural.pdf',
+  netflixNet: '/netflix-net.pdf',
   social: {
     linkedin: 'https://www.linkedin.com/in/vedantbothikar',
     github: 'https://github.com/vedantbothikar',
