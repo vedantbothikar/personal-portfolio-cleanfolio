@@ -31,7 +31,7 @@ const skills = [
 const Arrow = () => <span aria-hidden='true'>↗</span>
 
 function App() {
-  if (new URLSearchParams(window.location.search).get('page') === 'ideas') return <Ideas />
+  if (window.location.pathname.replace(/\/$/, '') === '/ideas' || new URLSearchParams(window.location.search).get('page') === 'ideas') return <Ideas />
 
   const moveOrbit = (event) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || event.pointerType === 'touch') return
@@ -50,7 +50,7 @@ function App() {
       <header className='header wrap'>
         <a className='brand' href='#top' aria-label='Vedant Bothikar, home'>VB<span>✳</span></a>
         <nav aria-label='Main navigation'>
-          <a href='#work'>Work</a><a href='#about'>About</a><a href='?page=ideas'>Ideas</a><a href='#contact'>Contact</a>
+          <a href='#work'>Work</a><a href='#about'>About</a><a href='/ideas'>Ideas</a><a href='#contact'>Contact</a>
         </nav>
         <a className='header-resume' href={`${process.env.PUBLIC_URL}/resume.pdf`} target='_blank' rel='noreferrer'>Résumé <Arrow /></a>
       </header>
@@ -77,7 +77,10 @@ function App() {
         <section className='intro section wrap' id='about'>
           <div className='section-kicker'><span>01 / THE SHORT VERSION</span><span>✳</span></div>
           <div className='intro-grid'><h2>Curious by nature.<br /><em>Engineer</em> by choice.</h2><div><p>I love the space where big ideas meet the details that make them real. My work spans security, payments, healthcare, and machine learning — always with an eye on the people and systems on the other side.</p><p>Currently building at Salesforce. Previously at Mastercard and Azodha. I earned my M.S. in Computer Science at Georgia Tech.</p><a className='under-link' href={`${process.env.PUBLIC_URL}/resume.pdf`} target='_blank' rel='noreferrer'>Resume <Arrow /></a></div></div>
-          <a className='ideas-invite' href='?page=ideas'><span className='ideas-invite-icon' aria-hidden='true'>✳</span><span><small>BEYOND THE DAY JOB / IDEAS & CONCEPTS</small><strong>What if we imagined it differently?</strong><span>Explore independent product and business concepts, from a private AI hub to a new way to watch together.</span></span><span className='ideas-invite-arrow' aria-hidden='true'>↗</span></a>
+          <a className='ideas-showcase' href='/ideas'>
+            <div className='showcase-copy'><div className='showcase-kicker'><span>INDEPENDENT IDEAS & CONCEPTS</span><span>✳</span></div><h2>Ideas are<br /><em>meant to go</em><br />somewhere<span>.</span></h2><p>I explore possibilities for businesses and turn them into concepts you can see, question, and imagine.</p><span className='showcase-action'>Step into the ideas lab <span aria-hidden='true'>↗</span></span></div>
+            <div className='showcase-art' aria-hidden='true'><span className='showcase-index'>A COLLECTION OF WHAT COULD BE / 01—02</span><div className='showcase-orbit orbit-a' /><div className='showcase-orbit orbit-b' /><div className='showcase-cover cover-apple'><img src='/concept-covers/apple-neural.png' alt='' /><span>01 / APPLE NEURAL</span></div><div className='showcase-cover cover-netflix'><img src='/concept-covers/netflix-net.png' alt='' /><span>02 / NETFLIX NET</span></div><span className='showcase-stamp'>IDEAS<br />IN ORBIT ✳</span></div>
+          </a>
         </section>
 
         <section className='work section wrap' id='work'>
