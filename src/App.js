@@ -1,4 +1,5 @@
 import './App.css'
+import Ideas from './Ideas'
 
 const experience = [
   {
@@ -20,21 +21,36 @@ const experience = [
 
 const skills = [
   ['Languages', 'Java · Python · Go · JavaScript · TypeScript · C++'],
-  ['Build', 'React · Node.js · Spring Boot · Express'],
-  ['Infrastructure', 'AWS · Docker · Linux · Git'],
-  ['Data & security', 'DynamoDB · MongoDB · MySQL · Network security'],
+  ['Frontend', 'React.js · Redux · HTML · CSS'],
+  ['Backend', 'Spring Boot · Node.js · Express.js'],
+  ['Cloud & infra', 'AWS · Docker · Git · Linux'],
+  ['Databases', 'DynamoDB · MongoDB · MySQL'],
+  ['Security', 'DDoS mitigation · Network security & segmentation'],
 ]
 
 const Arrow = () => <span aria-hidden='true'>↗</span>
 
 function App() {
+  if (new URLSearchParams(window.location.search).get('page') === 'ideas') return <Ideas />
+
+  const moveOrbit = (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || event.pointerType === 'touch') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--pointer-x', `${((event.clientX - rect.left) / rect.width - 0.5) * 20}px`)
+    event.currentTarget.style.setProperty('--pointer-y', `${((event.clientY - rect.top) / rect.height - 0.5) * 20}px`)
+  }
+  const resetOrbit = (event) => {
+    event.currentTarget.style.setProperty('--pointer-x', '0px')
+    event.currentTarget.style.setProperty('--pointer-y', '0px')
+  }
+
   return (
     <div className='site' id='top'>
       <a className='skip-link' href='#main'>Skip to content</a>
       <header className='header wrap'>
         <a className='brand' href='#top' aria-label='Vedant Bothikar, home'>VB<span>✳</span></a>
         <nav aria-label='Main navigation'>
-          <a href='#work'>Work</a><a href='#about'>About</a><a href='#contact'>Contact</a>
+          <a href='#work'>Work</a><a href='#about'>About</a><a href='?page=ideas'>Ideas</a><a href='#contact'>Contact</a>
         </nav>
         <a className='header-resume' href={`${process.env.PUBLIC_URL}/resume.pdf`} target='_blank' rel='noreferrer'>Résumé <Arrow /></a>
       </header>
@@ -43,11 +59,11 @@ function App() {
         <section className='hero wrap' aria-labelledby='hero-title'>
           <div className='hero-copy'>
             <div className='eyebrow'><span className='status-dot' /> SOFTWARE ENGINEER <span className='eyebrow-divider'>/</span> SAN FRANCISCO</div>
-            <h1 id='hero-title'>Making<br /><span>complexity</span><br />click<span className='period'>.</span></h1>
+            <h1 id='hero-title'>Building<br /><span>what’s</span><br />next<span className='period'>.</span></h1>
             <p>I’m Vedant — an engineer building thoughtful systems for a more connected, intelligent world.</p>
             <div className='hero-actions'><a className='button button-light' href='#work'>Explore my work <span>↓</span></a><a className='text-link' href='#contact'>Let’s connect <Arrow /></a></div>
           </div>
-          <div className='hero-art' aria-hidden='true'>
+          <div className='hero-art' aria-hidden='true' onPointerMove={moveOrbit} onPointerLeave={resetOrbit}>
             <div className='art-label art-label-top'>SYSTEMS <span>✳</span> INTELLIGENCE</div>
             <div className='orbit orbit-one' /><div className='orbit orbit-two' /><div className='orbit orbit-three' />
             <div className='planet'><div className='planet-grid' /><span className='planet-cross'>✳</span></div>
@@ -60,7 +76,8 @@ function App() {
 
         <section className='intro section wrap' id='about'>
           <div className='section-kicker'><span>01 / THE SHORT VERSION</span><span>✳</span></div>
-          <div className='intro-grid'><h2>Curious by nature.<br /><em>Engineer</em> by choice.</h2><div><p>I love the space where big ideas meet the details that make them real. My work spans security, payments, healthcare, and machine learning — always with an eye on the people and systems on the other side.</p><p>Currently building at Salesforce. Previously at Mastercard and Azodha. I earned my M.S. in Computer Science at Georgia Tech.</p><a className='under-link' href={`${process.env.PUBLIC_URL}/resume.pdf`} target='_blank' rel='noreferrer'>A closer look at my journey <Arrow /></a></div></div>
+          <div className='intro-grid'><h2>Curious by nature.<br /><em>Engineer</em> by choice.</h2><div><p>I love the space where big ideas meet the details that make them real. My work spans security, payments, healthcare, and machine learning — always with an eye on the people and systems on the other side.</p><p>Currently building at Salesforce. Previously at Mastercard and Azodha. I earned my M.S. in Computer Science at Georgia Tech.</p><a className='under-link' href={`${process.env.PUBLIC_URL}/resume.pdf`} target='_blank' rel='noreferrer'>Resume <Arrow /></a></div></div>
+          <a className='ideas-invite' href='?page=ideas'><span className='ideas-invite-icon' aria-hidden='true'>✳</span><span><small>BEYOND THE DAY JOB / IDEAS & CONCEPTS</small><strong>What if we imagined it differently?</strong><span>Explore independent product and business concepts, from a private AI hub to a new way to watch together.</span></span><span className='ideas-invite-arrow' aria-hidden='true'>↗</span></a>
         </section>
 
         <section className='work section wrap' id='work'>
@@ -75,8 +92,6 @@ function App() {
         </section>
 
         <section className='toolbox section wrap'><div className='section-kicker'><span>03 / THE TOOLBOX</span><span>ALWAYS LEARNING ✳</span></div><div className='toolbox-grid'><h2>Tools for<br /><em>the curious.</em></h2><div className='skill-list'>{skills.map(([label, detail]) => <div className='skill-row' key={label}><span>{label}</span><p>{detail}</p></div>)}</div></div></section>
-
-        <section className='notes wrap'><div><span className='notes-label'>A LITTLE MORE EXPLORATION</span><h2>Notes from the rabbit hole<span>.</span></h2><p>A couple of ideas and systems I’ve explored along the way.</p></div><div className='notes-links'><a href={`${process.env.PUBLIC_URL}/apple_neural.pdf`} target='_blank' rel='noreferrer'><span>01</span> Apple Neural <Arrow /></a><a href={`${process.env.PUBLIC_URL}/netflix-net.pdf`} target='_blank' rel='noreferrer'><span>02</span> Netflix NET <Arrow /></a></div></section>
 
         <section className='contact section wrap' id='contact'><div className='section-kicker'><span>04 / SAY HELLO</span><span>YOUR TURN ↗</span></div><div className='contact-inner'><div><div className='contact-spark'>✳</div><h2>Have an idea?<br /><em>Let’s make it real.</em></h2><p>Good things start with a conversation. My inbox is open.</p><a className='button button-dark' href='mailto:vbothikar2001@gmail.com'>Get in touch <Arrow /></a></div><div className='contact-side'><span>FIND ME ELSEWHERE</span><a href='https://www.linkedin.com/in/vedantbothikar' target='_blank' rel='noreferrer'>LinkedIn <Arrow /></a><a href='https://github.com/vedantbothikar' target='_blank' rel='noreferrer'>GitHub <Arrow /></a><a href={`${process.env.PUBLIC_URL}/resume.pdf`} target='_blank' rel='noreferrer'>Résumé <Arrow /></a></div></div></section>
       </main>
